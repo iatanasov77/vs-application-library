@@ -20,4 +20,4 @@ vs_application_contact:
 
 vs_application_prometheus_exporter_mariadb:
     path: /prometheus-exporter/mariadb
-    controller: Vankosoft\ApplicationBundle\Controller\ContactController::mariadbAction
+    controller: Vankosoft\ApplicationBundle\Controller\PrometheusExporterController::mariadbAction

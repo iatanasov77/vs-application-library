@@ -1,3 +1,10 @@
+1.14.57	|	Release date: **28.11.2026**
+============================================
+* New Features:
+  - Update Application Installator Configs.
+  - Create Prometheus Exporter Controller.
+
+
 1.14.56	|	Release date: **21.10.2026**
 ============================================
 * New Features:

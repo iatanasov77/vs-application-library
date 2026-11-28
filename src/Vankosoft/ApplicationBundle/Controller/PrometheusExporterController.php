@@ -45,7 +45,7 @@ class PrometheusExporterController extends AbstractController
         $responseText .= "mariadb_queries_per_second {$metrics['Queries']}\n";
         
         $response = new Response( $responseText, Response::HTTP_OK );
-        $response->headers( 'Content-Type', 'text/plain' );
+        $response->headers->set( 'Content-Type', 'text/plain' );
         
         return $response;
     }

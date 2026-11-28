@@ -108,5 +108,4 @@ services:
         tags: ['controller.service_arguments']
         autowire: true
         arguments:
-            #- '@doctrine'
-            - 'doctrine.dbal.default_connection'
+            - '@doctrine'

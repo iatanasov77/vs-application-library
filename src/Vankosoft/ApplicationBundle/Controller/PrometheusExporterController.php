@@ -6,6 +6,9 @@ use Symfony\Component\HttpFoundation\Response;
 
 use Doctrine\Persistence\ManagerRegistry;
 
+/**
+ * Manual: https://medium.com/@vardhan.rishi/how-i-built-a-database-health-monitoring-system-with-php-prometheus-and-grafana-71573bad73f8
+ */
 class PrometheusExporterController extends AbstractController
 {
     /** @var ManagerRegistry */

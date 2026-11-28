@@ -19,7 +19,7 @@ class PrometheusExporterController extends AbstractController
     
     public function mariadbAction( Request $request ): Response
     {
-        $connection = $this->doctrine->connection();
+        $connection = $this->doctrine->getManager()->getCurrentConnection();
         $result = $connection->execute( "SHOW GLOBAL STATUS" );
         
         $metrics = [];

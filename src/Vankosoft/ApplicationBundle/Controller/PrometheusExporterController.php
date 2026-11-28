@@ -23,7 +23,7 @@ class PrometheusExporterController extends AbstractController
         $result = $connection->executeQuery( "SHOW GLOBAL STATUS" );
         
         $metrics = [];
-        while ($row = $result->fetch_assoc()) {
+        while ( $row = $result->fetchAllAssociative() ) {
             $metrics[$row["Variable_name"]] = $row["Value"];
         }
         

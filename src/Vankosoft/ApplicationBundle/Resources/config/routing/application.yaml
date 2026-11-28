@@ -10,9 +10,6 @@ vs_application_login:
     path: /login
     controller: Vankosoft\ApplicationBundle\Controller\AuthController::login
 
-# vs_application_login_check:
-#     path: /login_check
-    
 vs_application_logout:
     path: /logout
     controller: Vankosoft\ApplicationBundle\Controller\AuthController::logout
@@ -21,4 +18,6 @@ vs_application_contact:
     path: /contact
     controller: Vankosoft\ApplicationBundle\Controller\ContactController::index
 
-
+vs_application_prometheus_exporter_mariadb:
+    path: /prometheus-exporter/mariadb
+    controller: Vankosoft\ApplicationBundle\Controller\ContactController::mariadbAction

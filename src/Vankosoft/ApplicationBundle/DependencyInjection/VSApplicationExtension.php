@@ -47,6 +47,7 @@ class VSApplicationExtension extends AbstractResourceExtension implements Prepen
         // Set values need to be accesible from controller
         $container->setParameter( 'vs_application.project_type', $config[ 'project_type' ] );
         $container->setParameter( 'vs_application.taxonomy', $config[ 'taxonomy' ] );
+        $container->setParameter( 'vs_application.prometheus_exporter_prefix', $config[ 'prometheus_exporter_prefix' ] );
         
         $this->prepend( $container );
     }

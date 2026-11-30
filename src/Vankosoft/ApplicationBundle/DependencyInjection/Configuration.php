@@ -94,6 +94,7 @@ class Configuration implements ConfigurationInterface
                     ->scalarPrototype()->end()
                 ->end()
                 ->scalarNode( 'locale' )->defaultValue( 'en_US' )->cannotBeEmpty()->end()
+                ->scalarNode( 'prometheus_exporter_prefix' )->defaultValue( 'vs_app' )->cannotBeEmpty()->end()
             ->end()
         ;
         

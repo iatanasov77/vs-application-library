@@ -1,3 +1,9 @@
+1.14.58	|	Release date: **30.11.2026**
+============================================
+* New Features:
+  - Add a Prefix for Prometheus Exporter.
+
+
 1.14.57	|	Release date: **28.11.2026**
 ============================================
 * New Features:

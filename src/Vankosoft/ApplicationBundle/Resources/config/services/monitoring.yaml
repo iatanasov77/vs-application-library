@@ -1,0 +1,22 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+    
+    #####################################################################################
+    # https://symfony.com/doc/current/messenger.html#manually-configuring-handlers
+    #####################################################################################
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\SampleMessangeHandler:
+        tags: [messenger.message_handler]
+    
+    Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring\PrometheusExporterController:
+        tags: ['controller.service_arguments']
+        autowire: true
+        arguments:
+            - '@doctrine'
+    
+    Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring\RabbitMqController:
+        tags: ['controller.service_arguments']
+        autowire: true
+        arguments:
+            - '@messenger.default_bus'

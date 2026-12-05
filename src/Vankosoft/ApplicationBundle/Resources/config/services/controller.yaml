@@ -103,9 +103,3 @@ services:
         arguments:
             - '@vs_cms.repository.banner_place'
             - '@liip_imagine.cache.manager'
-    
-    Vankosoft\ApplicationBundle\Controller\PrometheusExporterController:
-        tags: ['controller.service_arguments']
-        autowire: true
-        arguments:
-            - '@doctrine'

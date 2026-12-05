@@ -17,7 +17,3 @@ vs_application_logout:
 vs_application_contact:
     path: /contact
     controller: Vankosoft\ApplicationBundle\Controller\ContactController::index
-
-vs_application_prometheus_exporter_mariadb:
-    path: /prometheus-exporter/mariadb
-    controller: Vankosoft\ApplicationBundle\Controller\PrometheusExporterController::mariadbAction

@@ -1,3 +1,10 @@
+1.14.59	|	Release date: **05.12.2026**
+============================================
+* New Features:
+  - Add Symfony Messneger as a Dependency.
+  - Create a RabbitMQ Sample Message Producer.
+
+
 1.14.58	|	Release date: **30.11.2026**
 ============================================
 * New Features:

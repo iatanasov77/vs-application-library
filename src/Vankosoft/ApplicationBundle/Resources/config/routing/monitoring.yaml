@@ -1,0 +1,7 @@
+vs_application_prometheus_exporter_mariadb:
+    path: /prometheus-exporter/mariadb
+    controller: Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring\PrometheusExporterController::mariadbAction
+
+vs_application_rabbitmq_exporter_sample:
+    path: /rabbitmq-exporter/sample
+    controller: Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring\RabbitMqController::sampleAction

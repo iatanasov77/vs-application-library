@@ -1,4 +1,4 @@
-<?php namespace Vankosoft\ApplicationBundle\Controller;
+<?php namespace Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring;
 
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;

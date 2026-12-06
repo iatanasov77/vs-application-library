@@ -1,3 +1,9 @@
+1.14.60	|	Release date: **06.12.2026**
+============================================
+* New Features:
+  - Add Dependency to Doctrine Messenger.
+
+
 1.14.59	|	Release date: **05.12.2026**
 ============================================
 * New Features:

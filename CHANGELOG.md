@@ -1,3 +1,10 @@
+1.14.61	|	Release date: **06.12.2026**
+============================================
+* New Features:
+  - Update Application Installator Configs.
+  - Improve RabbitMqController::sampleAction
+
+
 1.14.60	|	Release date: **06.12.2026**
 ============================================
 * New Features:

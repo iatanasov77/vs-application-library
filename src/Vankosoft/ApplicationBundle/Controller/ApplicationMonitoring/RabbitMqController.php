@@ -29,6 +29,6 @@ class RabbitMqController extends AbstractController
         $message = new SampleMessage( $content );
         $this->bus->dispatch( $message );
         
-        return new Response( \sprintf( "Message with content %s was published\n", $message->getContent() ) );
+        return new Response( \sprintf( "Message with content: '%s' was published\n", $message->getContent() ) );
     }
 }

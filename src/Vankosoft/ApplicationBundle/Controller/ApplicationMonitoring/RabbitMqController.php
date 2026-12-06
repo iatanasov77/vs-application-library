@@ -24,11 +24,11 @@ class RabbitMqController extends AbstractController
         $this->bus = $bus;
     }
     
-    public function sampleAction( Request $request ): Response
+    public function sampleAction( $content, Request $request ): Response
     {
-        $message = new SampleMessage( 'content' );
+        $message = new SampleMessage( $content );
         $this->bus->dispatch( $message );
         
-        return new Response( \sprintf( 'Message with content %s was published\n', $message->getContent() ) );
+        return new Response( \sprintf( "Message with content %s was published\n", $message->getContent() ) );
     }
 }

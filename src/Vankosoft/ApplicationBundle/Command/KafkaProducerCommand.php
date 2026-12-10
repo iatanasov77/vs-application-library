@@ -13,7 +13,7 @@ use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublishe
     description: 'Publish Messages to Kafka.',
     hidden: false
 )]
-class KafkaProducerCommand
+class KafkaProducerCommand extends Command
 {
     /** @var MessangePublisherInterface */
     private $publisher;

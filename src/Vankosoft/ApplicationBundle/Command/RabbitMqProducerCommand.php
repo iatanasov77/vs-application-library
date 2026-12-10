@@ -12,8 +12,8 @@ use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublishe
     name: 'vankosoft:monitoring:rabbitmq-publish',
     description: 'Publish Messages to RabbitMQ.',
     hidden: false
-    )]
-class RabbitMqProducerCommand
+)]
+class RabbitMqProducerCommand extends Command
 {
     /** @var MessangePublisherInterface */
     private $publisher;

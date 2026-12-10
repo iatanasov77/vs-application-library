@@ -21,6 +21,8 @@ class KafkaProducerCommand extends Command
     public function __construct(
         MessangePublisherInterface $publisher
     ) {
+        parent::__construct();
+        
         $this->publisher = $publisher;
     }
     

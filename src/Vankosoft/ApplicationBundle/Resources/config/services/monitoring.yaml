@@ -15,8 +15,21 @@ services:
         arguments:
             - '@doctrine'
     
-    Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring\RabbitMqController:
-        tags: ['controller.service_arguments']
-        autowire: true
+    vs_application.monitoring.publisher:
+        class: Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisher
         arguments:
             - '@messenger.default_bus'
+    
+    vs_application.command.kafka_producer:
+        class: Vankosoft\ApplicationBundle\Command\KafkaProducerCommand
+        arguments:
+            - '@vs_application.monitoring.publisher'
+        tags:
+            - 'console.command'
+    
+    vs_application.command.rabbitmq_producer:
+        class: Vankosoft\ApplicationBundle\Command\RabbitMqProducerCommand
+        arguments:
+            - '@vs_application.monitoring.publisher'
+        tags:
+            - 'console.command'

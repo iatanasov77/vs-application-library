@@ -1,6 +1,6 @@
-<?php namespace Vankosoft\ApplicationBundle\Component\ApplicationMonitoring;
+<?php namespace Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message;
 
-final class SampleMessage
+final class KafkaTopicTestMessage
 {
     public function __construct( private string $content )
     {

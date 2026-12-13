@@ -44,6 +44,7 @@ EOT
     {
         $message    = $input->getArgument( 'message' );
         $topic      = $input->getOption( 'topic' );
+        var_dump( $topic ); die;
         
         $this->publisher->publish( $message, TRANSPORT::KAFKA, $topic );
         $output->writeln( 'Message dispatched to Kafka!' );

@@ -7,7 +7,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
 
-use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisherInterface;
+use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangerPublisherInterface;
 use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Transport;
 
 #[AsCommand(
@@ -17,11 +17,11 @@ use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Transport;
 )]
 class KafkaProducerCommand extends Command
 {
-    /** @var MessangePublisherInterface */
+    /** @var MessangerPublisherInterface */
     private $publisher;
     
     public function __construct(
-        MessangePublisherInterface $publisher
+        MessangerPublisherInterface $publisher
     ) {
         parent::__construct();
         

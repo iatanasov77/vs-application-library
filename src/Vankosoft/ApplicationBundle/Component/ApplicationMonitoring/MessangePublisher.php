@@ -13,30 +13,10 @@ class MessangePublisher implements MessangePublisherInterface
     /** @var MessageBusInterface */
     protected $defaultBus;
     
-    /** @var MessageBusInterface */
-    protected $doctrineBus;
-    
-    /** @var MessageBusInterface */
-    protected $rabbitmqBus;
-    
-    /** @var MessageBusInterface */
-    protected $kafkaTopicDemoBus;
-    
-    /** @var MessageBusInterface */
-    protected $kafkaTopicTestBus;
-    
     public function __construct(
-        MessageBusInterface $defaultBus,
-        MessageBusInterface $doctrineBus,
-        MessageBusInterface $rabbitmqBus,
-        MessageBusInterface $kafkaTopicDemoBus,
-        MessageBusInterface $kafkaTopicTestBus
+        MessageBusInterface $defaultBus
     ) {
-        $this->defaultBus           = $defaultBus;
-        $this->doctrineBus          = $doctrineBus;
-        $this->rabbitmqBus          = $rabbitmqBus;
-        $this->kafkaTopicDemoBus    = $kafkaTopicDemoBus;
-        $this->kafkaTopicTestBus    = $kafkaTopicTestBus;
+        $this->defaultBus = $defaultBus;
     }
     
     public function publish( string $content, ?string $transport = null, ?string $topic = null ): void
@@ -60,13 +40,13 @@ class MessangePublisher implements MessangePublisherInterface
     protected function doctrinePublish( string $content ): void
     {
         $message = new DoctrineMessage( $content );
-        $this->doctrineBus->dispatch( $message );
+        $this->defaultBus->dispatch( $message );
     }
     
     protected function rabbitmqPublish( string $content ): void
     {
         $message = new RabbitMqMessage( $content );
-        $this->rabbitmqBus->dispatch( $message );
+        $this->defaultBus->dispatch( $message );
     }
     
     protected function kafkaPublish( string $content, ?string $topic = null ): void
@@ -74,11 +54,11 @@ class MessangePublisher implements MessangePublisherInterface
         switch ( $topic ) {
             case 'demo':
                 $message = new KafkaTopicDemoMessage( $content );
-                $this->kafkaTopicDemoBus->dispatch( $message );
+                $this->defaultBus->dispatch( $message );
                 break;
             case 'test':
                 $message = new KafkaTopicTestMessage( $content );
-                $this->kafkaTopicTestBus->dispatch( $message );
+                $this->defaultBus->dispatch( $message );
                 break;
             default:
                 $message = new SampleMessage( $content );

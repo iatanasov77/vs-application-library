@@ -43,6 +43,9 @@ services:
     
     Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\KafkaTopicDemoMessageHandler:
         tags: [ { name: messenger.message_handler, bus: kafka_topic_demo.bus } ]
+        arguments:
+            - '@parameter_bag'
+            - '@mailer'
     
     Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\KafkaTopicTestMessageHandler:
         tags: [ { name: messenger.message_handler, bus: kafka_topic_test.bus } ]

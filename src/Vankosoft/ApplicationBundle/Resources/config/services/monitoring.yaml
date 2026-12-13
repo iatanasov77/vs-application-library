@@ -31,5 +31,18 @@ services:
     #####################################################################################
     # https://symfony.com/doc/current/messenger.html#manually-configuring-handlers
     #####################################################################################
-    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\SampleMessangeHandler:
-        tags: [messenger.message_handler]
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\SampleMessageHandler:
+        #tags: [messenger.message_handler]
+        tags: [ { name: messenger.message_handler, bus: doctrine.bus } ]
+        
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\DoctrineMessageHandler:
+        tags: [ { name: messenger.message_handler, bus: doctrine.bus } ]
+    
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\RabbitMqMessageHandler:
+        tags: [ { name: messenger.message_handler, bus: rabbitmq.bus } ]
+    
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\KafkaTopicDemoMessageHandler:
+        tags: [ { name: messenger.message_handler, bus: kafka_topic_demo.bus } ]
+    
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\KafkaTopicTestMessageHandler:
+        tags: [ { name: messenger.message_handler, bus: kafka_topic_test.bus } ]

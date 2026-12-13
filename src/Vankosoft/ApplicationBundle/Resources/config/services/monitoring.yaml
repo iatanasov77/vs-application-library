@@ -13,7 +13,7 @@ services:
         class: Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisher
         arguments:
             - '@messenger.default_bus'
-            - '@messenger.doctrine_bus'
+            - '@messenger.doctrine.bus'
             - '@messenger.rabbitmq_bus'
             - '@messenger.kafka_topic_demo_bus'
             - '@messenger.kafka_topic_test_bus'

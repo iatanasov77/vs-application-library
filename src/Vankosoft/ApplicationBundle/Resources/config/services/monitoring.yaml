@@ -3,12 +3,6 @@ services:
         autowire: true
         autoconfigure: true
     
-    #####################################################################################
-    # https://symfony.com/doc/current/messenger.html#manually-configuring-handlers
-    #####################################################################################
-    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\SampleMessangeHandler:
-        tags: [messenger.message_handler]
-    
     Vankosoft\ApplicationBundle\Controller\ApplicationMonitoring\PrometheusExporterController:
         tags: ['controller.service_arguments']
         autowire: true
@@ -19,6 +13,10 @@ services:
         class: Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisher
         arguments:
             - '@messenger.default_bus'
+            - '@messenger.doctrine_bus'
+            - '@messenger.rabbitmq_bus'
+            - '@messenger.kafka_topic_demo_bus'
+            - '@messenger.kafka_topic_test_bus'
     
     vs_application.command.kafka_producer:
         class: Vankosoft\ApplicationBundle\Command\KafkaProducerCommand
@@ -33,3 +31,9 @@ services:
             - '@vs_application.monitoring.publisher'
         tags:
             - 'console.command'
+    
+    #####################################################################################
+    # https://symfony.com/doc/current/messenger.html#manually-configuring-handlers
+    #####################################################################################
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\SampleMessangeHandler:
+        tags: [messenger.message_handler]

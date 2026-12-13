@@ -5,8 +5,10 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputArgument;
+use Symfony\Component\Console\Input\InputOption;
 
 use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisherInterface;
+use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Transport;
 
 #[AsCommand(
     name: 'vankosoft:monitoring:kafka-publish',
@@ -34,14 +36,16 @@ Usage: <info>bin/console vankosoft:monitoring:kafka-publish message</info>
 EOT
             )
             ->addArgument( 'message', InputArgument::REQUIRED, 'Message String' )
+            ->addOption( 'topic', 'r', InputOption::VALUE_REQUIRED, 'Kafka Topic', null )
         ;
     }
     
     protected function execute( InputInterface $input, OutputInterface $output ): int
     {
-        $message = 'Hello Kafka';
+        $message    = $input->getArgument( 'message' );
+        $topic      = $input->getOption( 'topic' );
         
-        $this->publisher->publish( $message );
+        $this->publisher->publish( $message, TRANSPORT::KAFKA, $topic );
         $output->writeln( 'Message dispatched to Kafka!' );
         
         return Command::SUCCESS;

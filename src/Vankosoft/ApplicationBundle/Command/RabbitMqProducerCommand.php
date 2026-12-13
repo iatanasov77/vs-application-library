@@ -7,6 +7,7 @@ use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputArgument;
 
 use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisherInterface;
+use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Transport;
 
 #[AsCommand(
     name: 'vankosoft:monitoring:rabbitmq-publish',
@@ -39,9 +40,9 @@ EOT
     
     protected function execute( InputInterface $input, OutputInterface $output ): int
     {
-        $message = 'Hello RabbitMQ';
+        $message    = $input->getArgument( 'message' );
         
-        $this->publisher->publish( $message );
+        $this->publisher->publish( $message, Transport::RABBITMQ );
         $output->writeln( 'Message dispatched to RabbitMQ' );
         
         return Command::SUCCESS;

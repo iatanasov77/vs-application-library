@@ -1,3 +1,11 @@
+1.14.62	|	Release date: **13.12.2026**
+============================================
+* New Features:
+  - Add an Application Monitoring Features.
+  - Improve Application Monitoring Command.
+  - Create Application Monitoring Handlers.
+
+
 1.14.61	|	Release date: **06.12.2026**
 ============================================
 * New Features:

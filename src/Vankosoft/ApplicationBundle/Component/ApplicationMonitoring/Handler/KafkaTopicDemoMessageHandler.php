@@ -44,7 +44,7 @@ final class KafkaTopicDemoMessageHandler
                     ->context([
                         'transport' => 'kafka_topic_demo_bus',
                         'topic'     => 'demo',
-                        'message'   => $message,
+                        'message'   => $message->getContent(),
                     ]);
         
         $this->mailer->send( $email );

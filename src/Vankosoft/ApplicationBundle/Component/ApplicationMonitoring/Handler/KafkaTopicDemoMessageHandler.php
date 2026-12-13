@@ -39,12 +39,12 @@ final class KafkaTopicDemoMessageHandler
                     ->from( $this->agentMail )
                     ->to( $this->agentMail )
                     ->priority( Email::PRIORITY_HIGH )
-                    ->subject( "[VankoSoft Agent] Agent Email" )
+                    ->subject( "[VankoSoft Monitoring] Kafka Topic Message" )
                     ->htmlTemplate( '@VSApplication/ApplicationMonitoring/application_monitoring.html.twig' )
                     ->context([
-                        'transport' => $changedUser->getUsername(),
-                        'topic'     => $fromUser->getUsername(),
-                        'message'   => $data,
+                        'transport' => 'kafka_topic_demo_bus',
+                        'topic'     => 'demo',
+                        'message'   => $message,
                     ]);
         
         $this->mailer->send( $email );

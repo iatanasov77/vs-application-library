@@ -35,6 +35,7 @@ final class KafkaTopicDemoMessageHandler
         // magically invoked when an instance of SampleMessage is dispatched
         \print_r( "KafkaTopicDemoMessageHandler handled the message: {$message->getContent()}" );
         
+        /*
         $email = ( new TemplatedEmail() )
                     ->from( $this->agentMail )
                     ->to( $this->agentMail )
@@ -48,5 +49,6 @@ final class KafkaTopicDemoMessageHandler
                     ]);
         
         $this->mailer->send( $email );
+        */
     }
 }

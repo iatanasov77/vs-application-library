@@ -8,7 +8,7 @@ use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\RabbitMq
 use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\KafkaTopicDemoMessage;
 use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\KafkaTopicTestMessage;
 
-class MessangePublisher implements MessangePublisherInterface
+class MessangerPublisher implements MessangerPublisherInterface
 {
     /** @var MessageBusInterface */
     protected $defaultBus;

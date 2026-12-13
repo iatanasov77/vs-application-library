@@ -10,7 +10,7 @@ services:
             - '@doctrine'
     
     vs_application.monitoring.publisher:
-        class: Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangePublisher
+        class: Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangerPublisher
         arguments:
             - '@messenger.default_bus'
     

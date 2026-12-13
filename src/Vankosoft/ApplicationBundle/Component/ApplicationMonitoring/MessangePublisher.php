@@ -43,13 +43,13 @@ class MessangePublisher implements MessangePublisherInterface
     {
         switch ( $transport ) {
             case Transport::DOCTRINE:
-                return $this->doctrinePublish( $content );
+                $this->doctrinePublish( $content );
                 break;
             case Transport::RABBITMQ:
-                return $this->rabbitmqPublish( $content );
+                $this->rabbitmqPublish( $content );
                 break;
             case Transport::KAFKA:
-                return $this->kafkaPublish( $content, $topic );
+                $this->kafkaPublish( $content, $topic );
                 break;
             default:
                 $message = new SampleMessage( $content );

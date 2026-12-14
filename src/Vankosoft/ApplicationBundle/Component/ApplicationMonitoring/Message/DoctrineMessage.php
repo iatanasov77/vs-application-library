@@ -1,6 +1,6 @@
 <?php namespace Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message;
 
-final class DoctrineMessage
+final class DoctrineMessage implements MessengerMessageInterface
 {
     public function __construct( private string $content )
     {

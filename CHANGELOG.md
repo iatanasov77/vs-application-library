@@ -1,3 +1,11 @@
+1.14.63	|	Release date: **14.12.2026**
+============================================
+* New Features:
+  - Improve Application Monitoring Handlers.
+  - Refactoring of Application Monitoring.
+  - Update Application Installator Configs.
+
+
 1.14.62	|	Release date: **13.12.2026**
 ============================================
 * New Features:

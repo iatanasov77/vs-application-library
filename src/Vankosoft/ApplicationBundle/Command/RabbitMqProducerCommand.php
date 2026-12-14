@@ -35,12 +35,17 @@ Usage: <info>bin/console vankosoft:monitoring:rabbitmq-publish message</info>
 EOT
             )
             ->addArgument( 'message', InputArgument::REQUIRED, 'Message String' )
+            
+            ->addOption( 'exchange', 'r', InputOption::VALUE_OPTIONAL, 'RabbitMq Exchange', null )
+            ->addOption( 'routing-key', 'r', InputOption::VALUE_IS_ARRAY, 'RabbitMq Routing Key', null )
         ;
     }
     
     protected function execute( InputInterface $input, OutputInterface $output ): int
     {
         $message    = $input->getArgument( 'message' );
+        $exchange   = $input->getOption( 'exchange' );
+        $routingKey = $input->getOption( 'routing-key' );
         
         $this->publisher->publish( $message, Transport::RABBITMQ );
         $output->writeln( 'Message dispatched to RabbitMQ' );

@@ -9,7 +9,7 @@ use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\KafkaTopicTestMessage;
 
 #[AsMessageHandler]
-final class KafkaTopicTestMessageHandler
+final class KafkaTopicTestHandler
 {
     /** @var string */
     private $agentMail;

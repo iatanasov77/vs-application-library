@@ -6,10 +6,10 @@ use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Email;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 
-use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\DoctrineMessage;
+use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\RabbitMqMessage;
 
 #[AsMessageHandler]
-final class DoctrineMessageHandler
+final class RabbitMqQueueHelloHandler
 {
     /** @var string */
     private $agentMail;
@@ -30,17 +30,19 @@ final class DoctrineMessageHandler
         $this->agentMail    = $this->params->get( 'vs_application.agent_target_email' );
     }
     
-    public function __invoke( DoctrineMessage $message )
+    public function __invoke( RabbitMqMessage $message )
     {
-        \print_r( "DoctrineMessageHandler handled the message: {$message->getContent()}" );
+        \print_r( "RabbitMqMessageHandler handled the message: {$message->getContent()}" );
         
         $email = ( new TemplatedEmail() )
                 ->from( $this->agentMail )
                 ->to( $this->agentMail )
                 ->priority( Email::PRIORITY_HIGH )
-                ->subject( "[VankoSoft Monitoring] Doctrine Message" )
-                ->htmlTemplate( '@VSApplication/ApplicationMonitoring/sample_message.html.twig' )
+                ->subject( "[VankoSoft Monitoring] RabbitMQ Topic Message" )
+                ->htmlTemplate( '@VSApplication/ApplicationMonitoring/rabbitmq_message.html.twig' )
                 ->context([
+                    'transport' => 'rabbitmq_bus',
+                    'topic'     => 'test',
                     'message'   => $message->getContent(),
                 ]);
         

@@ -36,12 +36,18 @@ Usage: <info>bin/console vankosoft:monitoring:kafka-publish message</info>
 EOT
             )
             ->addArgument( 'message', InputArgument::REQUIRED, 'Message String' )
-            ->addOption( 'topic', 'r', InputOption::VALUE_REQUIRED, 'Kafka Topic', null )
+            ->addOption( 'message-class', 'r', InputOption::VALUE_REQUIRED, 'Kafka Message Class', null )
+            //->addOption( 'topic', 'r', InputOption::VALUE_REQUIRED, 'Kafka Topic', null )
         ;
     }
     
     protected function execute( InputInterface $input, OutputInterface $output ): int
     {
+        $messageClass   = $input->getOption( 'message-class' );
+        var_dump( $messageClass ); die;
+        
+        
+        
         $message    = $input->getArgument( 'message' );
         $topic      = $input->getOption( 'topic' );
         

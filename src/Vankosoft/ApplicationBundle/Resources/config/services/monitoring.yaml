@@ -26,7 +26,7 @@ services:
             - '@parameter_bag'
             - '@mailer'
     
-    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\DoctrineMessageHandler:
+    Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Handler\DoctrineHandler:
         tags: [ { name: messenger.message_handler, bus: doctrine.bus } ]
         arguments:
             - '@parameter_bag'

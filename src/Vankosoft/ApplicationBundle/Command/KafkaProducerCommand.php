@@ -44,11 +44,13 @@ EOT
     protected function execute( InputInterface $input, OutputInterface $output ): int
     {
         $messageClass   = $input->getOption( 'message-class' );
+        $message        = $input->getArgument( 'message' );
+        $instance       = new $messageClass( $message );
         var_dump( $messageClass ); die;
         
         
         
-        $message    = $input->getArgument( 'message' );
+        
         $topic      = $input->getOption( 'topic' );
         
         $this->publisher->publish( $message, TRANSPORT::KAFKA, $topic );

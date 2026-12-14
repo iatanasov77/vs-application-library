@@ -32,16 +32,14 @@ final class KafkaTopicDemoMessageHandler
     
     public function __invoke( KafkaTopicDemoMessage $message )
     {
-        // magically invoked when an instance of SampleMessage is dispatched
         \print_r( "KafkaTopicDemoMessageHandler handled the message: {$message->getContent()}" );
         
-        /*  */
         $email = ( new TemplatedEmail() )
                     ->from( $this->agentMail )
                     ->to( $this->agentMail )
                     ->priority( Email::PRIORITY_HIGH )
                     ->subject( "[VankoSoft Monitoring] Kafka Topic Message" )
-                    ->htmlTemplate( '@VSApplication/ApplicationMonitoring/application_monitoring.html.twig' )
+                    ->htmlTemplate( '@VSApplication/ApplicationMonitoring/kafka_message.html.twig' )
                     ->context([
                         'transport' => 'kafka_topic_demo_bus',
                         'topic'     => 'demo',
@@ -49,6 +47,5 @@ final class KafkaTopicDemoMessageHandler
                     ]);
         
         $this->mailer->send( $email );
-        
     }
 }

@@ -46,7 +46,7 @@ EOT
         $messageClass   = $input->getOption( 'message-class' );
         $message        = $input->getArgument( 'message' );
         $instance       = new $messageClass( $message );
-        var_dump( $messageClass ); die;
+        var_dump( $instance ); die;
         
         
         

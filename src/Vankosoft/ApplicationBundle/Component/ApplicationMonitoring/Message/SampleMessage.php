@@ -1,6 +1,6 @@
 <?php namespace Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message;
 
-final class SampleMessage
+final class SampleMessage implements MessengerMessageInterface
 {
     public function __construct( private string $content )
     {

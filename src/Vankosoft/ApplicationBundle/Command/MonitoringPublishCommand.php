@@ -6,38 +6,35 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputOption;
-
-use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\MessangerPublisherInterface;
-use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Transport;
+use Symfony\Component\Messenger\MessageBusInterface;
 
 #[AsCommand(
-    name: 'vankosoft:monitoring:kafka-publish',
-    description: 'Publish Messages to Kafka.',
+    name: 'vankosoft:monitoring:publish',
+    description: 'Publish Messages to Monitoring.',
     hidden: false
 )]
-class KafkaProducerCommand extends Command
+class MonitoringPublishCommand extends Command
 {
-    /** @var MessangerPublisherInterface */
-    private $publisher;
+    /** @var MessageBusInterface */
+    protected $defaultBus;
     
     public function __construct(
-        MessangerPublisherInterface $publisher
+        MessageBusInterface $defaultBus
     ) {
         parent::__construct();
         
-        $this->publisher = $publisher;
+        $this->defaultBus = $defaultBus;
     }
     
     protected function configure(): void
     {
         $this
-            ->setHelp(<<<EOT
-Usage: <info>bin/console vankosoft:monitoring:kafka-publish message</info>
+        ->setHelp(<<<EOT
+Usage: <info>bin/console vankosoft:monitoring:publish message --message-class=\\Vankosoft\\ApplicationBundle\\Component\\ApplicationMonitoring\\Message\\SampleMessage</info>
 EOT
             )
             ->addArgument( 'message', InputArgument::REQUIRED, 'Message String' )
             ->addOption( 'message-class', 'r', InputOption::VALUE_REQUIRED, 'Kafka Message Class', null )
-            //->addOption( 'topic', 'r', InputOption::VALUE_REQUIRED, 'Kafka Topic', null )
         ;
     }
     
@@ -46,15 +43,9 @@ EOT
         $messageClass   = $input->getOption( 'message-class' );
         $message        = $input->getArgument( 'message' );
         $instance       = new $messageClass( $message );
-        var_dump( $instance ); die;
         
-        
-        
-        
-        $topic      = $input->getOption( 'topic' );
-        
-        $this->publisher->publish( $message, TRANSPORT::KAFKA, $topic );
-        $output->writeln( 'Message dispatched to Kafka!' );
+        $this->defaultBus->dispatch( $instance );
+        $output->writeln( 'Monitoring Message dispatched !' );
         
         return Command::SUCCESS;
     }

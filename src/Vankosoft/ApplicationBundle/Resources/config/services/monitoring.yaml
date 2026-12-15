@@ -15,7 +15,7 @@ services:
             - '@messenger.default_bus'
     
     vs_application.monitoring.sample_message_command:
-        class: Vankosoft\ApplicationBundle\Command\ApplicationMonitoring\DoctrineMessageCommand
+        class: Vankosoft\ApplicationBundle\Command\ApplicationMonitoring\SampleMessageCommand
         arguments:
             - '@vs_application.monitoring.publisher'
         tags:

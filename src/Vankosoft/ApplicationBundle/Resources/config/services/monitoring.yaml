@@ -9,10 +9,22 @@ services:
         arguments:
             - '@doctrine'
     
-    vs_application.command.monitoring_publish:
-        class: Vankosoft\ApplicationBundle\Command\MonitoringPublishCommand
+    vs_application.monitoring.publisher:
+        class: Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Publisher
         arguments:
             - '@messenger.default_bus'
+    
+    vs_application.monitoring.sample_message_command:
+        class: Vankosoft\ApplicationBundle\Command\ApplicationMonitoring\SampleMessageCommand
+        arguments:
+            - '@vs_application.monitoring.publisher'
+        tags:
+            - 'console.command'
+    
+    vs_application.monitoring.doctrine_message_command:
+        class: Vankosoft\ApplicationBundle\Command\ApplicationMonitoring\DoctrineMessageCommand
+        arguments:
+            - '@vs_application.monitoring.publisher'
         tags:
             - 'console.command'
     

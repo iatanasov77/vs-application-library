@@ -1,3 +1,9 @@
+1.14.64	|	Release date: **15.12.2026**
+============================================
+* New Features:
+  - Again Refactoring of Application Monitoring.
+
+
 1.14.63	|	Release date: **14.12.2026**
 ============================================
 * New Features:

@@ -48,7 +48,8 @@ class AuthController extends AbstractController
             'error'         => $error,
         );
         
-        return new Response( $this->templatingEngine->render( $this->getTemplate( $application ), $tplVars ) );
+        // return new Response( $this->templatingEngine->render( $this->getTemplate( $application ), $tplVars ) );
+        return $this->render( '@VSApplication/Pages/login.html.twig', $tplVars );
     }
     
     public function logout()

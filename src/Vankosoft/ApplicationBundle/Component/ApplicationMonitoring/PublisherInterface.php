@@ -4,5 +4,5 @@ use Vankosoft\ApplicationBundle\Component\ApplicationMonitoring\Message\Messenge
 
 interface PublisherInterface
 {
-    public function publish( MessengerMessageInterface $message ): void;
+    public function publish( MessengerMessageInterface $message, array $params = [] ): void;
 }

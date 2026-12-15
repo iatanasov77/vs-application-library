@@ -1,3 +1,10 @@
+1.14.65	|	Release date: **15.12.2026**
+============================================
+* New Features:
+  - Improve Application Monitoring Publisher.
+  - Improve Application Monitoring Message Views..
+
+
 1.14.64	|	Release date: **15.12.2026**
 ============================================
 * New Features:

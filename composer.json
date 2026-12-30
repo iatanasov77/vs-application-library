@@ -1,7 +1,7 @@
 {
     "name": "vankosoft\/application",
     "type": "library",
-    "version": "v1.14.67",
+    "version": "v1.14.68",
     "description": "VankoSoft Symfony Application Core Library",
     "keywords": [
         "symfony",

@@ -22,6 +22,8 @@ services:
         tags: ['controller.service_arguments']
         autowire: true
         arguments:
+            - '@vs_application.context.application'
+            - '@twig'
             - '@vs_users.security_bridge'
     
     Vankosoft\ApplicationBundle\Controller\AboutController:

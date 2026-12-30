@@ -376,7 +376,8 @@ class ApplicationSetup
         }
         
         if (
-            $this->isExtendedProject() && 
+            $this->isExtendedProject() &&
+            \file_exists( $projectRootDir . '/config/applications/' . $this->applicationSlug . '/packages/vs_api.yaml' ) &&
             (
                 $this->applicationType == AbstractInstallCommand::APPLICATION_TYPE_EXTENDED ||
                 $this->applicationType == AbstractInstallCommand::APPLICATION_TYPE_API
